@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>이호 | Backend Developer Portfolio</title>
+<meta name="description" content="Java/Spring 백엔드 개발자 이호의 포트폴리오">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --bg:#0e1116; --bg2:#151a22; --card:#1a202a; --line:#262e3b;
+    --text:#e8ecf2; --sub:#9aa5b5; --accent:#5b8cff; --accent2:#38d9a9;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+       background:var(--bg);color:var(--text);line-height:1.7;-webkit-font-smoothing:antialiased;
+       word-break:keep-all;overflow-wrap:break-word}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:10;background:rgba(14,17,22,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+  nav .logo{font-weight:800;letter-spacing:-.02em}
+  nav .logo span{color:var(--accent)}
+  nav ul{display:flex;gap:24px;list-style:none;font-size:14px;color:var(--sub)}
+  nav ul a:hover{color:var(--text)}
+
+  /* hero */
+  .hero{padding:120px 0 96px}
+  .hero .tag{display:inline-block;font-size:13px;color:var(--accent2);border:1px solid rgba(56,217,169,.35);
+             padding:4px 12px;border-radius:999px;margin-bottom:24px}
+  .hero h1{font-size:clamp(32px,5vw,52px);line-height:1.25;letter-spacing:-.03em;font-weight:800}
+  .hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2));
+              -webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{margin-top:20px;color:var(--sub);font-size:18px;max-width:640px}
+  .btns{margin-top:36px;display:flex;gap:12px;flex-wrap:wrap}
+  .btn{padding:12px 22px;border-radius:10px;font-weight:600;font-size:15px;transition:.2s}
+  .btn.primary{background:var(--accent);color:#fff}
+  .btn.primary:hover{background:#4a7bf0}
+  .btn.ghost{border:1px solid var(--line);color:var(--text)}
+  .btn.ghost:hover{border-color:var(--sub)}
+
+  .hero-grid{display:grid;grid-template-columns:1fr 320px;gap:56px;align-items:center}
+  .hero-grid h1{font-size:clamp(30px,4.2vw,46px)}
+  .profile{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:32px 28px;text-align:center}
+  .avatar{display:block;width:120px;height:120px;border:3px solid var(--line);margin:0 auto 18px;border-radius:50%;object-fit:cover;
+          background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;
+          justify-content:center;font-size:26px;font-weight:800;color:#0e1116}
+  .p-name{font-size:22px;font-weight:800}
+  .p-name span{font-size:14px;font-weight:500;color:var(--sub);margin-left:4px}
+  .p-role{color:var(--accent2);font-size:14px;margin:2px 0 22px}
+  .profile dl{text-align:left;display:grid;gap:10px;border-top:1px solid var(--line);padding-top:20px}
+  .profile dl div{display:grid;grid-template-columns:56px 1fr;gap:8px;font-size:14px}
+  .profile dt{color:var(--sub)}
+  .profile dd a{color:var(--accent)}
+  .profile dd a:hover{text-decoration:underline}
+
+  section{padding:80px 0;border-top:1px solid var(--line)}
+  .sec-title{font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
+  h2{font-size:30px;letter-spacing:-.02em;margin-bottom:40px}
+
+  /* skills */
+  .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+  .skill{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .skill h3{font-size:15px;margin-bottom:12px;color:var(--sub);font-weight:600}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font-size:13px;padding:4px 10px;border-radius:6px;background:var(--bg2);border:1px solid var(--line)}
+  .tier{font-size:16px;font-weight:600;color:var(--text);margin:0 0 14px}
+  .skills + .tier{margin-top:36px}
+  .chips.learning .chip{border-style:dashed;color:var(--sub)}
+
+  /* experience */
+  .exp{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:32px}
+  .exp-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+  .exp-head h3{font-size:22px}
+  .exp-head .period{color:var(--sub);font-size:14px}
+  .exp .role{color:var(--accent2);font-size:15px;margin-bottom:20px}
+  .exp ul{list-style:none;display:grid;gap:14px}
+  .exp li{padding-left:18px;position:relative;color:#cfd6e0}
+  .exp li::before{content:"";position:absolute;left:0;top:11px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+  .exp li b{color:var(--text)}
+
+  /* projects */
+  .featured{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;
+            background:linear-gradient(135deg,#1a2233,#16202b);border:1px solid var(--line);border-radius:20px;padding:40px;margin-bottom:24px}
+  .featured .label{font-size:12px;font-weight:700;color:var(--accent2);margin-bottom:8px}
+  .featured h3{font-size:28px;margin-bottom:12px;letter-spacing:-.02em}
+  .featured p{color:var(--sub);margin-bottom:20px}
+  .featured ul{list-style:none;display:grid;gap:8px;margin-bottom:24px;font-size:15px}
+  .featured li::before{content:"✓ ";color:var(--accent2);font-weight:700}
+  .phones{display:flex;gap:12px;justify-content:center;padding-bottom:24px}
+  .phone{width:128px;aspect-ratio:9/19.5;border-radius:24px;border:2px solid #2f3a4b;background:var(--bg2);
+         display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;color:var(--sub);overflow:hidden}
+  .phone img{width:100%;height:100%;object-fit:cover}
+  .phone:nth-child(2){transform:translateY(24px)}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;display:flex;flex-direction:column;transition:.2s}
+  .card:hover{border-color:#3a4659;transform:translateY(-2px)}
+  .card .kind{font-size:12px;color:var(--sub);margin-bottom:6px}
+  .card h3{font-size:20px;margin-bottom:10px}
+  .card p{color:var(--sub);font-size:15px;flex:1}
+  .card .chips{margin-top:18px}
+  .card .link{margin-top:18px;font-size:14px;color:var(--accent);font-weight:600}
+  .card .status{margin-top:18px;font-size:13px;color:var(--sub)}
+
+  /* contact */
+  .contact{text-align:center}
+  .contact p{color:var(--sub);margin-bottom:28px}
+  .contact .btns{justify-content:center}
+  footer{padding:32px 0;text-align:center;color:#5d6878;font-size:13px;border-top:1px solid var(--line)}
+
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.on{opacity:1;transform:none}
+
+  @media (max-width:760px){
+    nav ul{display:none}
+    .hero{padding:80px 0 64px}
+    .hero-grid{grid-template-columns:1fr;gap:40px}
+    .featured{grid-template-columns:1fr;padding:28px}
+    .phone{width:96px;border-radius:16px}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo">LEE HO<span>.</span></a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero wrap" id="about">
+ <div class="hero-grid">
+ <div>
+  <span class="tag">Java / Spring Backend Developer</span>
+  <h1>레거시를 이해하고,<br><em>운영되는 시스템</em>을 만드는 개발자 이호입니다.</h1>
+  <p>엔터프라이즈 배포·형상관리 솔루션을 개발하고 고객사 운영을 지원해 왔습니다.<br>
+     JSP·MyBatis·Oracle 기반 레거시 시스템을 실무에서 다뤄 왔고,
+     지금은 Spring Boot와 클라우드 환경을 사이드 프로젝트로 직접 익혀 가고 있습니다.</p>
+  <div class="btns">
+    <a class="btn primary" href="#projects">프로젝트 보기</a>
+    <a class="btn ghost" href="https://github.com/jrs4220" target="_blank" rel="noopener">GitHub</a>
+  </div>
+ </div>
+
+  <aside class="profile">
+    <img class="avatar" src="images/profile.jpg" alt="이호 프로필 사진">
+    <div class="p-name">이호 <span>Lee Ho</span></div>
+    <div class="p-role">Backend Developer</div>
+    <dl>
+      <div><dt>소속</dt><dd>포웨이브소프트 · 주임</dd></div>
+      <div><dt>주력</dt><dd>Java · JSP · MyBatis · Oracle</dd></div>
+      <div><dt>관심</dt><dd>Spring Boot · 서버 · 인프라</dd></div>
+      <div><dt>Email</dt><dd><a href="mailto:jrs6317@naver.com">jrs6317@naver.com</a></dd></div>
+      <div><dt>GitHub</dt><dd><a href="https://github.com/jrs4220" target="_blank" rel="noopener">github.com/jrs4220</a></dd></div>
+    </dl>
+  </aside>
+ </div>
+</header>
+
+<section id="skills">
+  <div class="wrap reveal">
+    <div class="sec-title">Skills</div>
+    <h2>기술 스택</h2>
+    <h3 class="tier">실무에서 주로 사용</h3>
+    <div class="skills">
+      <div class="skill"><h3>Backend</h3><div class="chips">
+        <span class="chip">Java</span><span class="chip">JSP / Servlet</span><span class="chip">MyBatis</span>
+      </div></div>
+      <div class="skill"><h3>Database</h3><div class="chips">
+        <span class="chip">Oracle</span><span class="chip">PL/SQL</span><span class="chip">Tibero</span>
+      </div></div>
+      <div class="skill"><h3>Server / WAS</h3><div class="chips">
+        <span class="chip">Linux</span><span class="chip">Tomcat</span><span class="chip">JEUS</span>
+      </div></div>
+      <div class="skill"><h3>Frontend</h3><div class="chips">
+        <span class="chip">JavaScript</span><span class="chip">jqGrid</span>
+      </div></div>
+    </div>
+
+    <h3 class="tier">사이드 프로젝트로 경험 · 학습 중</h3>
+    <div class="chips learning">
+      <span class="chip">Spring Boot</span><span class="chip">Redis</span><span class="chip">Docker</span>
+      <span class="chip">AWS S3</span><span class="chip">GitHub Actions</span><span class="chip">React Native / Expo</span>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap reveal">
+    <div class="sec-title">Experience</div>
+    <h2>경력</h2>
+    <div class="exp">
+      <div class="exp-head">
+        <h3>포웨이브소프트</h3>
+        <span class="period">재직 중 · 주임</span>
+      </div>
+      <div class="role">FRISM — 엔터프라이즈 형상관리·배포/롤백 솔루션 개발 및 운영 지원</div>
+      <ul>
+        <li><b>연동 인터페이스 개발</b> — 외부 ITSM 연동 인증 체계 설계(AES 암호화 키 저장, SHA-256 + 타임스탬프 기반 재전송 공격 방지)</li>
+        <li><b>배포 상태 전송 구조 개선</b> — 셸에서 반복 호출되던 Java CLI를 서블릿으로 전환해 간헐적 오류를 해결하고, WAS 커넥션 풀 재사용·리소스 단위 호출 중복 제거</li>
+        <li><b>레거시 UI 현대화</b> — ActiveX/전용 그리드를 jqGrid로 전환하며 JS·SQL·JSP 계층 전반 리팩터링</li>
+        <li><b>코드리뷰 기능 개발</b> — 소스 라인 댓글, 종합의견, 리뷰 상태 관리 기능 구현 및 고객 요구사항 협의</li>
+        <li><b>멀티 DB 지원</b> — C 기반 배포 데몬에 Oracle 외 Tibero 접속 지원 추가</li>
+        <li><b>장애 분석·운영 지원</b> — 고객사 WAS 장애(커넥션 풀 고갈) 원인 분석, PL/SQL 프로시저 디버깅, 문자셋(EUC-KR/UTF-8) 이슈 해결</li>
+        <li><b>문서 자동화</b> — docx 매뉴얼을 MkDocs 사이트로 변환하는 셸 스크립트 구축</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap reveal">
+    <div class="sec-title">Projects</div>
+    <h2>프로젝트</h2>
+
+    <div class="featured">
+      <div>
+        <div class="label">FEATURED · iOS / Android App</div>
+        <h3>똑똑구독</h3>
+        <p>흩어져 있는 구독 서비스를 한곳에서 관리하고, 결제일 알림으로 불필요한 지출을 줄이는 구독료 관리 앱입니다.
+           기획부터 개발, 스토어 배포까지 혼자 진행하고 있습니다.</p>
+        <ul>
+          <li>이번 달 구독료와 결제된 금액·남은 금액을 한눈에</li>
+          <li>자주 쓰는 서비스를 칩으로 골라 한 번에 등록</li>
+          <li>목록에 없는 서비스는 App Store 검색으로 아이콘까지 추가</li>
+          <li>원하는 날짜·시간에 결제일 알림</li>
+          <li>Windows → macOS로 개발 환경을 옮기며 iOS 빌드</li>
+        </ul>
+        <div class="chips">
+          <span class="chip">React Native</span><span class="chip">Expo</span><span class="chip">TypeScript</span><span class="chip">Local Notifications</span>
+        </div>
+      </div>
+      <div class="phones">
+        <div class="phone"><img src="images/bulk.jpg" alt="자주 쓰는 구독 일괄 선택 화면"></div>
+        <div class="phone"><img src="images/home.jpg" alt="월간 구독료 홈 화면"></div>
+        <div class="phone"><img src="images/search.jpg" alt="App Store 검색으로 서비스 추가 화면"></div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="kind">Side Project · Backend</div>
+        <h3>GitHub PR 자동 리뷰 봇</h3>
+        <p>GitHub Webhook으로 PR 이벤트를 받아 Claude API로 코드 리뷰 코멘트를 자동 작성하는 Spring Boot 서비스.
+           Redis 캐싱과 Prometheus/Grafana 모니터링까지 Docker Compose로 구성했습니다.</p>
+        <div class="chips"><span class="chip">Spring Boot</span><span class="chip">Redis</span><span class="chip">Docker Compose</span><span class="chip">Prometheus</span><span class="chip">Grafana</span></div>
+        <div class="status">🔒 비공개 저장소 · 요청 시 공유</div>
+      </div>
+      <div class="card">
+        <div class="kind">Side Project · Dev Tool</div>
+        <h3>MyBatis Jump (Eclipse Plugin)</h3>
+        <p>Java Mapper/DAO 메서드와 Mapper XML 쿼리 사이를 바로 이동할 수 있게 해 주는 Eclipse 플러그인.
+           MyBatis 레거시 프로젝트에서 매일 느끼던 불편을 직접 해결하기 위해 만들고 있습니다.</p>
+        <div class="chips"><span class="chip">Java</span><span class="chip">Eclipse PDE</span><span class="chip">MyBatis</span></div>
+        <div class="status">🛠 개발 중</div>
+      </div>
+      <div class="card">
+        <div class="kind">Infra · 배포 실습</div>
+        <h3>AWS S3 + CloudFront 정적 사이트 배포</h3>
+        <p>이 포트폴리오를 AWS에 직접 배포해 봤습니다. S3 정적 호스팅으로 시작해 CloudFront와 OAC를 붙여
+           버킷은 비공개로 두고 HTTPS로만 서비스하도록 구성했고, 용도별로 IAM 사용자를 나눠 권한을 관리했습니다.</p>
+        <div class="chips"><span class="chip">AWS S3</span><span class="chip">CloudFront</span><span class="chip">OAC</span><span class="chip">IAM</span><span class="chip">AWS CLI</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap reveal">
+    <div class="sec-title">Contact</div>
+    <h2>함께 일하고 싶습니다</h2>
+    <p>프로젝트나 채용 관련 연락은 언제든 환영합니다.</p>
+    <div class="btns">
+      <a class="btn primary" href="mailto:your@email.com">이메일 보내기</a>
+      <a class="btn ghost" href="https://github.com/jrs4220" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Lee Ho. Hosted on GitHub Pages.</footer>
+
+<script>
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
